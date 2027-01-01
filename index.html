@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>droid4linux — Android no Linux</title>
+  <meta name="description" content="Rode apps e jogos Android no Linux x86-64 com QEMU e KVM. Baixe o droid4linux, confira os requisitos e configure sua primeira instância.">
+  <link rel="icon" href="assets/icon.webp">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="inicio">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.49.99.11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.93.43.37.81 1.1.81 2.22v3.32c0 .32.22.69.83.58A12 12 0 0 0 12 .3Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><img src="assets/icon.webp" alt="" width="42" height="46">droid4linux</a>
+      <nav id="nav" aria-label="Principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#instalacao">Instalação</a>
+        <a href="#requisitos">Requisitos</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn repo" href="https://github.com/randomuser005/droid4linux"><svg><use href="#github"/></svg>GitHub<svg><use href="#arrow"/></svg></a>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu de navegação"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <a class="release" href="https://github.com/randomuser005/droid4linux/releases/latest"><span></span>v0.2.2 disponível<svg><use href="#next"/></svg></a>
+      <h1 id="title">Android no <em>Linux.</em></h1>
+      <p>Rode seus apps e jogos Android no desktop Linux com aceleração de hardware via QEMU e KVM.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/randomuser005/droid4linux/releases/latest/download/droid4linux-installer-x86_64.AppImage"><svg><use href="#download"/></svg>Baixar para Linux</a>
+        <a class="btn secondary" href="#instalacao"><svg><use href="#book"/></svg>Como instalar</a>
+      </div>
+      <div class="gallery" role="region" aria-label="Capturas de tela" aria-roledescription="carrossel">
+        <button class="prev circle" aria-label="Captura anterior"><svg><use href="#next"/></svg></button>
+        <button class="screen" aria-label="Ampliar captura de tela">
+          <span class="chrome">
+            <img src="assets/icon.webp" width="19" height="21" alt="">
+            <span>droid4linux</span>
+            <svg><use href="#expand"/></svg>
+          </span>
+          <span class="display">
+            <img src="assets/player.png" fetchpriority="high" alt="Tela inicial do Android 13 no player, com controles laterais">
+            <img src="assets/manager.png" loading="lazy" alt="Gerenciador com prévia do Android e configurações de hardware" hidden>
+            <img src="assets/mapping.png" loading="lazy" alt="Tecla H associada ao campo de busca do Android" hidden>
+            <img src="assets/power.png" loading="lazy" alt="Menu de energia e confirmação de desligamento forçado" hidden>
+            <img src="assets/installer.png" loading="lazy" alt="Instalador com opções de imagem e verificação do sistema" hidden>
+          </span>
+        </button>
+        <button class="next circle" aria-label="Próxima captura"><svg><use href="#next"/></svg></button>
+        <div class="caption"><span aria-live="polite">Player Android</span><div class="dots"></div></div>
+      </div>
+    </section>
+    <section class="wrap block" id="recursos">
+      <div class="label">Recursos</div>
+      <h2>Seu Android, do seu jeito.</h2>
+      <div class="features">
+        <article>
+          <svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+          <h3>Múltiplas instâncias</h3>
+          <p>Separe jogos, apps e testes. Defina memória, núcleos de CPU, resolução e acesso à rede para cada ambiente.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M9.5 9h.1M14 9h.1M18.5 9h.1M5 12h.1M9.5 12h.1M14 12h.1M18.5 12h.1M8 15h8"/></svg>
+          <h3>Teclado e mouse</h3>
+          <p>Use <kbd>Ctrl + K</kbd> para associar uma tecla a um toque na tela. Capture o mouse com <kbd>Ctrl + Shift + M</kbd> em jogos compatíveis.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>
+          <h3>Snapshots</h3>
+          <p>Com a instância desligada, salve uma cópia do disco e das configurações. Restaure esse ponto depois de testar um app.</p>
+        </article>
+      </div>
+    </section>
+    <section id="instalacao">
+      <div class="wrap block split">
+        <div>
+          <div class="label">Instalação</div>
+          <h2>Primeiros passos</h2>
+          <ol>
+            <li><h3>Execute o instalador</h3>
+              <p>Confira os <a href="#requisitos">requisitos</a> e <a href="https://github.com/randomuser005/droid4linux/releases/latest/download/droid4linux-installer-x86_64.AppImage">baixe o AppImage</a>. Abra o terminal na pasta do download e execute os comandos abaixo como usuário comum.</p>
+              <div class="terminal"><pre><code>chmod +x droid4linux-installer-x86_64.AppImage
+./droid4linux-installer-x86_64.AppImage</code></pre><button aria-label="Copiar comandos" title="Copiar comandos"><svg><use href="#copy"/></svg></button><span role="status"></span></div>
+            </li>
+            <li><h3>Escolha a imagem</h3><p>Selecione o Bliss OS 16.9.7 FOSS (sem serviços do Google), GApps (com serviços do Google) ou uma ISO local confiável. Clique em <strong>Instalar</strong>.</p></li>
+            <li><h3>Instale o Android</h3><p>Abra o gerenciador, selecione a instância e clique em <strong>Instalar Android</strong>. Escolha o tamanho do disco e, ao concluir, clique em <strong>Iniciar Android</strong>.</p></li>
+          </ol>
+        </div>
+        <button class="preview" aria-label="Ampliar imagem do instalador"><img src="assets/installer.png" alt="Janela do instalador do droid4linux" loading="lazy" width="700" height="620"></button>
+      </div>
+    </section>
+    <section id="requisitos" class="wrap block columns">
+      <div>
+        <div class="label">Requisitos</div>
+        <h2>Prepare seu Linux</h2>
+        <a class="text-link" href="https://github.com/randomuser005/droid4linux#requirements">Ver dependências no GitHub <svg><use href="#arrow"/></svg></a>
+      </div>
+      <dl>
+        <dt>Sistema</dt><dd>Linux x86-64 com Intel VT-x ou AMD-V habilitado e permissão para ler e gravar em <code>/dev/kvm</code>.</dd>
+        <dt>CPU e RAM</dt><dd>Mínimo de 2 núcleos e 2 GiB de RAM por instância. Recomendamos 4 núcleos e 4 GiB se disponíveis.</dd>
+        <dt>Espaço livre</dt><dd>Cerca de 3 GiB por ISO e 8 GiB de espaço de trabalho para a instalação de referência.</dd>
+        <dt>Software</dt><dd>Qt 6.8+, QEMU 9.2+ com KVM, SDL e VirGL, drivers gráficos e as ferramentas listadas no GitHub.</dd>
+      </dl>
+    </section>
+    <section id="faq" class="wrap block columns">
+      <div><div class="label">FAQ</div><h2>Dúvidas frequentes</h2></div>
+      <div>
+        <details><summary>Como manter meus apps e arquivos?</summary><p>Escolha <strong>Instalar Android</strong> no gerenciador antes de começar a usar seus apps. O modo Live descarta as alterações ao desligar ou reiniciar. A instalação posterior não recupera os dados da sessão Live.</p></details>
+        <details><summary>O Android altera as partições do Linux?</summary><p>O droid4linux cria um disco virtual privado em formato QCOW2, sem formatar as partições do computador. O disco cresce conforme o uso, até o limite escolhido de 8 a 128 GiB.</p></details>
+        <details><summary>Funciona com Wayland?</summary><p>Sim. No Wayland nativo, o Android abre em uma janela SDL separada. Para exibir o Android dentro do player, use X11 ou XWayland.</p></details>
+        <details><summary>Todos os jogos e apps são compatíveis?</summary><p>A compatibilidade varia conforme o app, os drivers e a imagem instalada. O projeto foi testado com Bliss OS 16.9.7 FOSS e VirGL. O suporte a Vulkan é experimental.</p></details>
+        <details><summary>Atualizar o droid4linux atualiza o Android?</summary><p>Não. As imagens de referência são versões arquivadas do Android 13. Use imagens de confiança e evite contas com dados sensíveis.</p></details>
+        <details><summary>Como abrir o instalador sem FUSE?</summary><p>Na pasta do download, após dar permissão de execução, rode <code>./droid4linux-installer-x86_64.AppImage --appimage-extract-and-run</code>.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><img src="assets/icon.webp" alt="" width="37" height="40">droid4linux</a>
+      <a href="https://github.com/randomuser005/droid4linux#readme">Documentação</a>
+      <a href="https://github.com/randomuser005/droid4linux/releases">Versões</a>
+      <a href="https://github.com/randomuser005/droid4linux/issues">Reportar problema</a>
+    </div>
+  </footer>
+  <dialog aria-label="Captura de tela ampliada">
+    <button class="circle" aria-label="Fechar imagem" autofocus><svg><use href="#close"/></svg></button>
+    <img alt="">
+  </dialog>
+</body>
+</html>
